@@ -162,6 +162,7 @@
   justify-content: center;
   gap: 4px;
   min-height: 130px;
+  min-width: 250px;
   border-radius: 22px;
   background-color: var(--light-sage);
   font-weight: 700;

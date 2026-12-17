@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate, useParams } from "react-router-dom";
 
 const products = [
   {
@@ -255,9 +255,9 @@ export function BuyerBrowse() {
         ),
     [query, sort],
   );
-  const open = (id) => {
-    window.location.href = `/buyer/products/${id}`;
-  };
+  const navigate = useNavigate();
+  const open = (id) => navigate(`/buyer/products/${id}`);
+
   return (
     <div className="buyer-page">
       <div className="buyer-market-heading">
@@ -345,16 +345,17 @@ export function BuyerBrowse() {
             ))}
           </div>
           <h3>
-            {filtered.length} results for "{query || "produce near me"}"
+            {filtered.length} results for "{query || category || "produce near me"}"
           </h3>
           <div className="buyer-sort">
-            SORT:{" "}
+            <h3>Sort : {""}  
             <select value={sort} onChange={(e) => setSort(e.target.value)}>
               <option>Nearest</option>
               <option>Price Low</option>
               <option>Price High</option>
               <option>Top-rated</option>
             </select>
+            </h3>
           </div>
           <div className="buyer-product-grid">
             {filtered.map((p) => (
@@ -378,7 +379,8 @@ export function BuyerBrowse() {
 }
 
 export function BuyerProduct() {
-  const id = Number(window.location.pathname.split("/").pop());
+  const { productId } = useParams();
+  const id = Number(productId);
   const product = products.find((p) => p.id === id) || products[0];
   const [qty, setQty] = useState(1);
   const [message, setMessage] = useState("");
@@ -408,7 +410,7 @@ export function BuyerProduct() {
           </h2>
           <p>Available now · Freshly harvested</p>
           <label>
-            Quantity{" "}
+            Quantity : {""}
             <input
               type="number"
               min="1"
@@ -417,6 +419,7 @@ export function BuyerProduct() {
             />
           </label>
           <p>
+            <br/>
             <button
               className="buyer-primary"
               onClick={() => setMessage(`${qty} item(s) added to your cart.`)}
@@ -433,12 +436,14 @@ export function BuyerProduct() {
             </button>
           </p>
           <p>{message}</p>
+          <br />
           <hr />
           <h3>Description</h3>
           <p>
             Fresh local produce supplied by nearby farmers. Coordinate delivery
             or pickup with the seller.
           </p>
+          <br />
           <div className="buyer-seller-card">
             <span className="buyer-thumb" />
             <div>
@@ -719,6 +724,7 @@ export function BuyerOrders() {
   );
 }
 export function BuyerSaved() {
+  const navigate = useNavigate();
   const [saved, setSaved] = useState([1, 3, 5]);
   return (
     <div className="buyer-page">
@@ -730,7 +736,7 @@ export function BuyerSaved() {
             <ProductCard
               key={p.id}
               product={p}
-              onOpen={(id) => (window.location.href = `/buyer/products/${id}`)}
+              onOpen={(id) => navigate(`/buyer/products/${id}`)}
               saved
               onSave={(id) => setSaved((s) => s.filter((x) => x !== id))}
             />

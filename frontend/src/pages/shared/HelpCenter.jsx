@@ -3,7 +3,8 @@ import { Link, useLocation } from "react-router-dom";
 import {
   faqs,
   helpCategories,
-  helpGuides,
+  buyerGuides,
+  sellerGuides,
   systemStatus,
 } from "../../constants/sharedData.js";
 import "../../styles/shared.css";
@@ -11,6 +12,7 @@ import "../../styles/shared.css";
 function HelpCenter() {
   const { pathname } = useLocation();
   const base = pathname.startsWith("/seller/") ? "/seller" : "";
+  const guides = base === "/seller" ? sellerGuides : buyerGuides;
 
   const [search, setSearch] = useState("");
   const [category, setCategory] = useState("");
@@ -62,21 +64,18 @@ function HelpCenter() {
           </div>
 
           <h3 className="eyebrow guides-heading">Getting started guides</h3>
-          {helpGuides.map((guide, index) => (
+          {guides.map((guide, index) => (
             <button
-              key={guide}
+              key={guide.title}
               type="button"
               className="guide-card"
-              onClick={() => setOpenGuide(openGuide === guide ? "" : guide)}
+              onClick={() =>
+                setOpenGuide(openGuide === guide.title ? "" : guide.title)
+              }
             >
               <span>{index + 1}</span>
-              <strong>{guide}</strong>
-              {openGuide === guide && (
-                <p>
-                  Follow the steps in your account dashboard and save each
-                  section before continuing.
-                </p>
-              )}
+              <strong>{guide.title}</strong>
+              {openGuide === guide.title && <p>{guide.text}</p>}
             </button>
           ))}
         </section>

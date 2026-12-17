@@ -15,9 +15,7 @@ function Header({ onMenuClick }) {
 
   // Go back one page inside the app, or to the role's home if there is none.
   function goBack() {
-    const canGoBack = window.history.state && window.history.state.idx > 0;
-    if (canGoBack) navigate(-1);
-    else navigate(roleHome[role] || "/");
+    navigate(roleHome[role] || "/", { replace: true });
   }
 
   function handleLogout() {

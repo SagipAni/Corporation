@@ -103,10 +103,34 @@ export const helpCategories = [
   "Getting Started",
 ];
 
-export const helpGuides = [
-  "Setting up your seller shop",
-  "Publishing your first listing",
-  "Placing your first order",
+export const buyerGuides = [
+  {
+    title: "Setting up your buyer account",
+    text: "Open your Profile page, check your name, phone and delivery address, then save.",
+  },
+  {
+    title: "Placing your first order",
+    text: "Browse the listings, choose a product and quantity, then check out.",
+  },
+  {
+    title: "Tracking your order",
+    text: "Check your orders and notifications for status updates.",
+  },
+];
+
+export const sellerGuides = [
+  {
+    title: "Setting up your seller shop",
+    text: "Open your Profile page, add your farm name and farm info, then save.",
+  },
+  {
+    title: "Publishing your first listing",
+    text: "Create a listing with a photo, price and available stock, then publish it.",
+  },
+  {
+    title: "Managing incoming orders",
+    text: "Review new orders and update their status as you prepare and deliver them.",
+  },
 ];
 
 export const faqs = [
